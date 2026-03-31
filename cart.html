@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Iga's Boutique</title>
+  <link rel="shortcut icon" href="./assets/boutique.png" type="image/x-icon">
+  <link rel="stylesheet" href="/css/cart.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-container">
+    <div class="logo">Iga's Boutique</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="nav-cart">🛒 Cart</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Cart Section -->
+<section class="cart-section">
+  <h1>Your Cart</h1>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-summary">
+    <h2 id="totalAmount">Total: $0.00</h2>
+    <button id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</section>
+
+<script>
+const cartKey = "cartItems";
+let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+const cartContainer = document.getElementById("cartItems");
+const totalAmount = document.getElementById("totalAmount");
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+function renderCart() {
+  cartContainer.innerHTML = "";
+  let total = 0;
+
+  if(cart.length === 0){
+    cartContainer.innerHTML = "<p>Your cart is empty</p>";
+    totalAmount.innerText = "Total: $0.00";
+    return;
+  }
+
+  cart.forEach((item, index) => {
+    total += item.price * item.quantity;
+
+    const cartItem = document.createElement("div");
+    cartItem.classList.add("cart-item");
+    cartItem.innerHTML = `
+      <img src="${item.img}" alt="${item.name}">
+      <div class="item-details">
+        <h3>${item.name}</h3>
+        <p>Price: $${item.price}</p>
+        <div class="quantity">
+          <label>Quantity:</label>
+          <input type="number" min="1" value="${item.quantity}" data-index="${index}">
+        </div>
+        <button class="remove-btn" data-index="${index}">Remove</button>
+      </div>
+    `;
+    cartContainer.appendChild(cartItem);
+  });
+
+  totalAmount.innerText = "Total: $" + total.toFixed(2);
+
+  // Quantity change
+  document.querySelectorAll(".cart-item input").forEach(input => {
+    input.addEventListener("change", (e) => {
+      const i = e.target.dataset.index;
+      if(e.target.value < 1) e.target.value = 1;
+      cart[i].quantity = parseInt(e.target.value);
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      renderCart();
+    });
+  });
+
+  // Remove item
+  document.querySelectorAll(".remove-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const i = e.target.dataset.index;
+      cart.splice(i,1);
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      renderCart();
+    });
+  });
+}
+
+// Checkout alert
+checkoutBtn.addEventListener("click", () => {
+  if(cart.length === 0){
+    alert("Your cart is empty!");
+    return;
+  }
+  alert("Thank you for your purchase! Your order has been placed successfully.");
+  cart = [];
+  localStorage.setItem(cartKey, JSON.stringify(cart));
+  renderCart();
+});
+
+// Initial render
+renderCart();
+</script>
+</body>
+</html>

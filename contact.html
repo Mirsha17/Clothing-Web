@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Iga's Boutique</title>
+  <link rel="shortcut icon" href="./assets/boutique.png" type="image/x-icon">
+  <link rel="stylesheet" href="/css/contact.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+ <!-- Navigation -->
+ <nav>
+  <div class="nav-container">
+    <div class="logo">Iga's Boutique</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="nav-cart">🛒 Cart</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Contact Section -->
+<section id="contact">
+  <div class="contact-container">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you!</p>
+
+    <!-- Form Background Wrapper -->
+    <div class="form-bg">
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Enter your name">
+        <input type="email" id="email" placeholder="Enter your email">
+        <input type="text" id="phone" placeholder="Enter your phone number">
+        <textarea id="message" placeholder="Enter your message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <p id="formMsg"></p>
+  </div>
+</section>
+
+<!-- Form Submission Script -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let message = document.getElementById("message").value.trim();
+  let msg = document.getElementById("formMsg");
+
+  if(name === "" || email === "" || phone === "" || message === "") {
+    msg.style.color = "red";
+    msg.innerText = "All fields are required!";
+    return;
+  }
+
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if(!email.match(emailPattern)) {
+    msg.style.color = "red";
+    msg.innerText = "Enter valid email!";
+    return;
+  }
+
+  if(phone.length !== 10 || isNaN(phone)) {
+    msg.style.color = "red";
+    msg.innerText = "Enter valid 10-digit phone!";
+    return;
+  }
+
+  msg.style.color = "green";
+  msg.innerText = "Form submitted successfully!";
+
+  console.log({name, email, phone, message});
+  this.reset();
+  alert("Form submitted successfully!"+ name);
+});
+</script>
+
+</body>
+</html>
